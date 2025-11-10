@@ -1,0 +1,26 @@
+class BankAccount:
+    def __init__(self, account_number, balance=0):
+        self.account_number = account_number
+        self.balance = balance
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"На рахунок {self.account_number} додано {amount} грн.")
+        else:
+            print("Сума поповнення має бути більшою за 0.")
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Сума зняття має бути більшою за 0.")
+        elif amount > self.balance:
+            print(f"Недостатньо коштів на рахунку {self.account_number}. Баланс: {self.balance} грн.")
+        else:
+            self.balance -= amount
+            print(f"З рахунку {self.account_number} знято {amount} грн. Поточний баланс: {self.balance} грн.")
+    def show_balance(self):
+        print(f"Баланс рахунку {self.account_number}: {self.balance} грн")
+acc1 = BankAccount("UA1707", 17000)
+acc1.show_balance()
+acc1.deposit(500)
+acc1.withdraw(3000)
+acc1.withdraw(2000)
+acc1.show_balance()
